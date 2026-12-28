@@ -33,7 +33,8 @@ header{background:#020306;border-bottom:3px solid #087cff}
 .navlinks a:first-child,.navlinks a:hover{background:#087cff}
 .cartbtn{font-size:24px;border-radius:50%;padding:9px 14px}
 .hero{position:relative;display:block;min-height:420px;padding:38px 34px;margin:0 auto 18px;overflow:hidden;border:2px solid #087cff;border-radius:0 0 20px 20px;background:radial-gradient(ellipse at 75% 50%,#087cff 0,#07316d 34%,#020713 70%),linear-gradient(110deg,#020713,#064c9c)}
-.hero:after{content:'🍺　🍻　🍺　🍺';position:absolute;right:2%;top:5%;font-size:clamp(70px,12vw,145px);letter-spacing:-20px;filter:drop-shadow(0 12px 14px #000);opacity:.95}
+.hero:after{content:'';position:absolute;right:1%;top:5%;width:46%;height:90%;background:url('https://www.aplickadesivos.com.br/media/sig_ekO2lVNkAY/produtos/rotulos-adesivos-para-industria-de-bebidas/rotulos-adesivos-para-industria-de-bebidas-04.png') center/contain no-repeat;filter:drop-shadow(0 14px 18px #000);opacity:1}
+.hero{background-image:linear-gradient(90deg,#020713 0%,#03142b 42%,#063d80aa 100%),url('https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/95b455168164165.6435c5ea616a2.png');background-size:cover;background-position:center}
 .hero>div:first-child{position:relative;z-index:2;max-width:58%}
 .eyebrow{color:#39d7ff;font-size:15px;letter-spacing:2px}
 .hero h1{font:italic 900 clamp(55px,8vw,104px)/.83 'Barlow Condensed';letter-spacing:-2px;margin:16px 0;text-shadow:3px 4px #0755ce}
@@ -57,7 +58,14 @@ section{padding:12px 0 28px}
 .products{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
 .product{background:#fff;color:#080a0e;border:0;border-radius:14px;padding:12px;box-shadow:0 5px 15px #0008}
 .product:hover{transform:translateY(-3px);border:0}
-.productpic{height:145px;background:#fff;font-size:88px}
+.productpic{height:145px;background-color:#fff;background-image:url('https://www.aplickadesivos.com.br/media/sig_ekO2lVNkAY/produtos/rotulos-adesivos-para-industria-de-bebidas/rotulos-adesivos-para-industria-de-bebidas-04.png');background-repeat:no-repeat;background-size:500% 100%;background-position:center;background-size:cover}
+.productpic img{width:100%;height:100%;object-fit:contain}
+.productpic-1{background-size:500% 100%;background-position:0% center}
+.productpic-2{background-size:500% 100%;background-position:25% center}
+.productpic-3{background-size:500% 100%;background-position:50% center}
+.productpic-4{background-size:500% 100%;background-position:75% center}
+.productpic-5{background-size:500% 100%;background-position:100% center}
+.productpic-6,.productpic-7,.productpic-8,.productpic-9,.productpic-10{background-image:none;background-color:#eef5ff;font-size:70px;display:grid;place-items:center}
 .product small{color:#087cff;font-weight:900}
 .product h3{font:700 20px 'Barlow Condensed';margin:5px 0;color:#080a0e}
 .product .desc{color:#555;min-height:0}
@@ -65,8 +73,10 @@ section{padding:12px 0 28px}
 .add{background:#087cff;color:#fff;border:0;border-radius:24px;font:700 18px 'Barlow Condensed';padding:11px}
 .promo-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
 .promo{min-height:170px;border:2px solid #087cff;border-radius:20px;padding:22px;background:radial-gradient(circle at 20% 50%,#1265bd,#020b1b 72%);display:flex;align-items:center;justify-content:space-around;gap:10px;overflow:hidden}
+.promo:first-child{background-image:linear-gradient(90deg,#020b1bcc,#020b1b55),url('https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/95b455168164165.6435c5ea616a2.png');background-position:center;background-size:cover}
+.promo:nth-child(2){background-image:linear-gradient(90deg,#020b1b88,#020b1b44),url('https://storage.googleapis.com/msgsndr/FRFSoi1FDHbfGHHVEgkQ/media/696b7838e125ef75f5b50243.png');background-position:center;background-size:cover}
 .promo .big{font:italic 900 clamp(30px,5vw,58px)/.9 'Barlow Condensed';text-transform:uppercase}
-.promo .emoji{font-size:clamp(45px,7vw,85px)}
+.promo .emoji{font-size:clamp(45px,7vw,85px);text-shadow:0 3px 10px #000}
 .promo em{color:#22d5ff;font-style:normal}
 .whatsapp-band{background:linear-gradient(100deg,#0064ed,#087cff);padding:18px 24px;border-radius:0 0 22px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px calc((100% - 100vw)/2) 30px;padding-left:max(24px,calc((100vw - 1180px)/2));padding-right:max(24px,calc((100vw - 1180px)/2))}
 .whatsapp-band strong{font:italic 900 26px 'Barlow Condensed';display:block}
@@ -118,7 +128,7 @@ let category='Todos',cart={};
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
 function renderFilters(){let cats=['Todos',...new Set(catalog.map(p=>p.cat))];document.getElementById('filters').innerHTML=cats.map(c=>'<button class="filter '+(category===c?'active':'')+'" onclick="setCategory('+JSON.stringify(c)+')">'+c+'</button>').join('')}
 function setCategory(c){category=c;renderFilters();renderProducts()}
-function renderProducts(){let q=document.getElementById('search').value.toLowerCase();let list=catalog.filter(p=>(category==='Todos'||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById('products').innerHTML=list.map(p=>'<article class="product"><div class="productpic">'+p.emoji+'</div><small>'+p.cat+'</small><h3>'+p.name+'</h3><div class="desc">'+p.desc+'</div><div class="price">'+money(p.price)+'</div><button class="add" onclick="add('+p.id+')">+ Adicionar</button></article>').join('')||'<p>Nenhum produto encontrado.</p>'}
+function renderProducts(){let q=document.getElementById('search').value.toLowerCase();let list=catalog.filter(p=>(category==='Todos'||p.cat===category)&&(p.name.toLowerCase().includes(q)||p.cat.toLowerCase().includes(q)));document.getElementById('products').innerHTML=list.map(p=>'<article class="product"><div class="productpic productpic-'+p.id+'">'+(p.id>5?p.emoji:'')+'</div><small>'+p.cat+'</small><h3>'+p.name+'</h3><div class="desc">'+p.desc+'</div><div class="price">'+money(p.price)+'</div><button class="add" onclick="add('+p.id+')">+ Adicionar</button></article>').join('')||'<p>Nenhum produto encontrado.</p>'}
 function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
 function updateCart(){let entries=Object.entries(cart);document.getElementById('count').textContent=entries.reduce((s,[id,n])=>s+n,0);document.getElementById('cartitems').innerHTML=entries.length?entries.map(([id,n])=>{let p=catalog.find(x=>x.id==id);return '<div class="cartline"><div><strong>'+p.name+'</strong><br><span style="color:#91a0b8">'+money(p.price)+' cada</span></div><div class="qty"><button onclick="change('+id+',-1)">−</button>'+n+'<button onclick="change('+id+',1)">+</button></div></div>'}).join(''):'<div class="empty">Seu carrinho está vazio.</div>';let sum=entries.reduce((s,[id,n])=>s+catalog.find(p=>p.id==id).price*n,0);document.getElementById('total').textContent=money(sum)}

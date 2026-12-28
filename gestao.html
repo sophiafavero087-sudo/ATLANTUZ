@@ -1,0 +1,116 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+<meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="theme-color" content="#030407"><title>Gestão | ATLANTUZ</title>
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700;800;900&family=DM+Sans:wght@400;600;700;800&display=swap" rel="stylesheet">
+<style>
+:root{--blue:#087cff;--cyan:#13d6ff;--black:#030407;--panel:#091321;--line:#17416d;--muted:#a9bad0;--green:#39c98a;--red:#ff7777}
+*{box-sizing:border-box}body{margin:0;background:var(--black);color:#fff;font-family:'DM Sans',sans-serif}.wrap{width:min(1100px,94%);margin:auto}
+header{background:#020306;border-bottom:3px solid var(--blue);padding:17px 0}.top{display:flex;align-items:center;justify-content:space-between;gap:12px}.brand{font:italic 900 36px/.9 'Barlow Condensed';letter-spacing:-1px;text-shadow:2px 2px #0753b9}.brand span{color:var(--cyan)}header a{color:#a9dfff;text-decoration:none;font-weight:800;font-size:13px}
+main{padding:25px 0 50px}.eyebrow{color:#55dfff;font-size:11px;font-weight:900;letter-spacing:2px}.heading{font:italic 900 42px/.95 'Barlow Condensed';margin:7px 0}.sub{color:var(--muted);font-size:13px;line-height:1.6}
+.grid{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));gap:12px;margin:20px 0}.card,.panel{background:linear-gradient(145deg,#0c1a2c,#060b13);border:1px solid var(--line);border-radius:13px;padding:16px;min-width:0}.metric small{color:var(--muted);font-size:11px}.metric strong{display:block;font:800 27px 'Barlow Condensed';margin-top:5px;overflow-wrap:anywhere}.green{color:var(--green)}.blue{color:var(--cyan)}
+.columns{display:grid;grid-template-columns:1fr 1fr;gap:14px}.panel h2{font:800 25px 'Barlow Condensed';margin:0 0 14px}.field{display:grid;gap:6px;margin:11px 0}.field label{font-size:12px;color:#b8cbe2;font-weight:800}.field input,.field select{width:100%;min-width:0;background:#030914;border:1px solid #315779;border-radius:8px;padding:12px;color:white;font:600 14px 'DM Sans'}.actions{display:flex;gap:8px;flex-wrap:wrap}.btn{border:0;border-radius:8px;padding:12px 15px;background:var(--blue);color:#fff;font-weight:900;cursor:pointer}.btn.secondary{background:#12243a;border:1px solid #315779}.btn.danger{background:#421b25;border:1px solid #a44758}.hint{color:var(--muted);font-size:11px;line-height:1.5}.stockrow,.sale{display:flex;justify-content:space-between;gap:12px;align-items:center;padding:11px 0;border-bottom:1px solid #1b3049}.stockrow:last-child,.sale:last-child{border-bottom:0}.stockrow strong,.sale strong{font-size:13px}.stockrow small,.sale small{display:block;color:var(--muted);font-size:11px;margin-top:3px}.stockqty{font-weight:900;color:var(--cyan);white-space:nowrap}.stockqty.low{color:var(--red)}.stocktools{display:flex;gap:6px;align-items:center}.stocktools input{width:65px;background:#030914;border:1px solid #315779;color:white;padding:8px;border-radius:7px}.notice{border:1px solid #805e20;background:#241b0b;color:#f5d58b;border-radius:9px;padding:12px;font-size:11px;line-height:1.5;margin-top:14px}
+table{width:100%;border-collapse:collapse;font-size:12px}td,th{text-align:left;padding:10px 7px;border-bottom:1px solid #1b3049}th{color:#a9cbe9}td:last-child,th:last-child{text-align:right}.empty{color:var(--muted);font-size:13px;padding:12px 0}.progress{height:9px;background:#1b2b40;border-radius:20px;overflow:hidden;margin:10px 0}.progress span{display:block;height:100%;background:linear-gradient(90deg,var(--blue),var(--cyan));width:0}
+@media(max-width:760px){.grid{grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}.columns{grid-template-columns:1fr}.heading{font-size:36px}.metric strong{font-size:24px}.wrap{width:calc(100% - 22px)}}
+</style>
+</head>
+<body>
+<header><div class="wrap top"><div class="brand">ATLANT<span>UZ</span> <small style="display:block;font:700 10px 'DM Sans';letter-spacing:2px;text-shadow:none">PAINEL DE GESTÃO</small></div><a href="./index.html">← VOLTAR À LOJA</a></div></header>
+<main class="wrap">
+<div class="eyebrow">CONTROLE INTERNO • ESTOQUE E VENDAS</div><h1 class="heading">GESTÃO ATLANTUZ</h1>
+<p class="sub">Registre cada venda, acompanhe as cervejas disponíveis e veja o resultado do mês. Valores de venda são os preços de teste definidos para iniciar a operação.</p>
+<div class="grid">
+<div class="card metric"><small>Faturamento de produtos</small><strong id="revenue">R$ 0,00</strong></div>
+<div class="card metric"><small>Lucro bruto dos produtos</small><strong class="green" id="profit">R$ 0,00</strong></div>
+<div class="card metric"><small>Taxas de entrega recebidas</small><strong class="blue" id="fees">R$ 0,00</strong></div>
+<div class="card metric"><small>Resultado antes de despesas</small><strong id="result">R$ 0,00</strong></div>
+</div>
+<div class="columns">
+<section class="panel">
+<h2>＋ Registrar venda</h2>
+<div class="field"><label for="product">Cerveja</label><select id="product"></select></div>
+<div class="field"><label for="qty">Quantidade de unidades</label><input id="qty" type="number" min="1" step="1" value="1" inputmode="numeric"></div>
+<div class="field"><label for="area">Região da entrega</label><select id="area"><option value="2">Centro — R$ 2,00</option><option value="3">Cachoeirinha — R$ 3,00</option><option value="0">Retirada — sem taxa</option></select></div>
+<div class="field"><label for="date">Data da venda</label><input id="date" type="date"></div>
+<div class="actions"><button class="btn" id="saveSale">Registrar venda</button></div>
+<p class="hint" id="saleHint" aria-live="polite">A taxa é registrada separadamente do valor das cervejas.</p>
+</section>
+<section class="panel">
+<h2>◎ Meta mensal de lucro</h2>
+<div class="field"><label for="goal">Meta (R$)</label><input id="goal" type="number" min="1" step="100" value="3000"></div>
+<div class="metric"><small>Resultado acumulado no mês selecionado</small><strong class="green" id="monthResult">R$ 0,00</strong></div>
+<div class="progress"><span id="progress"></span></div>
+<p class="hint" id="goalText">0% da meta alcançada.</p>
+<div class="field"><label for="month">Mês para consultar</label><input id="month" type="month"></div>
+<div class="field"><label for="expense">Despesas operacionais do mês (combustível, energia etc.)</label><input id="expense" type="number" min="0" step="0.01" value="0"></div>
+<div class="metric"><small>Estimativa após despesas informadas</small><strong id="netMonth">R$ 0,00</strong></div>
+<p class="hint">Informe as despesas reais do mês para aproximar o lucro líquido. Impostos e outras obrigações também precisam ser considerados.</p>
+</section>
+</div>
+<div class="columns" style="margin-top:14px">
+<section class="panel"><h2>▦ Estoque atual</h2><div id="stockList"></div><p class="hint">Use “Repor” depois de comprar novas unidades. O sistema não permite vender mais do que há no estoque.</p></section>
+<section class="panel"><h2>↗ Histórico de vendas</h2><div style="overflow-x:auto"><table><thead><tr><th>Data / produto</th><th>Qtd.</th><th>Total</th></tr></thead><tbody id="salesList"></tbody></table></div><div class="actions" style="margin-top:12px"><button class="btn secondary" id="export">Exportar CSV</button><button class="btn danger" id="clear">Apagar histórico</button></div><p class="hint">Apagar histórico não devolve automaticamente as unidades ao estoque.</p></section>
+</div>
+<div class="notice"><strong>Importante:</strong> esta área não tem senha nesta etapa, conforme a decisão de deixar o login para depois. Qualquer pessoa que encontrar o endereço poderá abrir a tela neste navegador. Os dados ficam somente no armazenamento local deste aparelho/navegador; não há sincronização com outros dispositivos nem banco de dados online. Não use como sistema fiscal ou financeiro oficial.</div>
+</main>
+<script>
+const KEY='atlantuz_manager_v1';
+const initial=[
+{name:'Amstel',cost:5,price:7,stock:12},
+{name:'Azul',cost:5,price:7,stock:12},
+{name:'Brahma',cost:5,price:7,stock:24},
+{name:'Itaipava',cost:5,price:6.5,stock:12},
+{name:'Cristal',cost:5,price:6.5,stock:12},
+{name:'Skol',cost:5,price:7,stock:12},
+{name:'Heineken',cost:76/12,price:9,stock:12}
+];
+const money=n=>Number(n||0).toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
+const today=()=>new Date().toISOString().slice(0,10);
+const thisMonth=()=>today().slice(0,7);
+function fresh(){return {products:initial.map(p=>({...p})),sales:[],goal:3000,expenses:{}}}
+function load(){try{const x=JSON.parse(localStorage.getItem(KEY));if(x&&Array.isArray(x.products)&&Array.isArray(x.sales))return x}catch(e){}return fresh()}
+let data=load();
+function save(){localStorage.setItem(KEY,JSON.stringify(data))}
+function monthSales(m){return data.sales.filter(s=>s.date.slice(0,7)===m)}
+function sums(list){return list.reduce((a,s)=>{a.revenue+=s.qty*s.price;a.cost+=s.qty*s.cost;a.fees+=s.fee;return a},{revenue:0,cost:0,fees:0})}
+function render(){
+ const m=document.getElementById('month').value||thisMonth(),all=sums(data.sales),ms=sums(monthSales(m)),expense=Number(data.expenses[m]||0),profit=all.revenue-all.cost;
+ document.getElementById('revenue').textContent=money(all.revenue);
+ document.getElementById('profit').textContent=money(profit);
+ document.getElementById('fees').textContent=money(all.fees);
+ document.getElementById('result').textContent=money(profit+all.fees);
+ document.getElementById('monthResult').textContent=money(ms.revenue-ms.cost+ms.fees);
+ const goal=Number(data.goal||3000),ratio=goal>0?Math.max(0,(ms.revenue-ms.cost+ms.fees)/goal*100):0;
+ document.getElementById('progress').style.width=Math.min(100,ratio)+'%';
+ document.getElementById('goalText').textContent=ratio.toFixed(1).replace('.',',')+'% da meta de '+money(goal)+'.';
+ document.getElementById('netMonth').textContent=money(ms.revenue-ms.cost+ms.fees-expense);
+ document.getElementById('goal').value=data.goal||3000;
+ document.getElementById('expense').value=expense;
+ document.getElementById('product').innerHTML=data.products.map((p,i)=>'<option value="'+i+'">'+p.name+' — '+money(p.price)+' / un. · estoque '+p.stock+'</option>').join('');
+ document.getElementById('stockList').innerHTML=data.products.map((p,i)=>'<div class="stockrow"><div><strong>'+p.name+'</strong><small>Custo '+money(p.cost)+' · venda '+money(p.price)+'</small></div><div class="stocktools"><span class="stockqty '+(p.stock<=3?'low':'')+'">'+p.stock+' un.</span><input id="replenish-'+i+'" type="number" min="1" step="1" placeholder="+"><button class="btn secondary" data-replenish="'+i+'" type="button">Repor</button></div></div>').join('');
+ document.querySelectorAll('[data-replenish]').forEach(b=>b.addEventListener('click',()=>{const i=Number(b.dataset.replenish),input=document.getElementById('replenish-'+i),n=Math.floor(Number(input.value));if(!Number.isFinite(n)||n<1)return alert('Informe quantas unidades comprou.');data.products[i].stock+=n;save();render()}));
+ const rows=monthSales(m).slice().reverse();
+ document.getElementById('salesList').innerHTML=rows.length?rows.map(s=>'<tr><td>'+s.date.split('-').reverse().join('/')+'<br><small>'+s.name+' · '+s.area+'</small></td><td>'+s.qty+'</td><td>'+money(s.qty*s.price+s.fee)+'</td></tr>').join(''):'<tr><td colspan="3" class="empty">Nenhuma venda neste mês.</td></tr>';
+}
+document.getElementById('date').value=today();document.getElementById('month').value=thisMonth();
+document.getElementById('saveSale').addEventListener('click',()=>{
+ const i=Number(document.getElementById('product').value),qty=Math.floor(Number(document.getElementById('qty').value)),fee=Number(document.getElementById('area').value),date=document.getElementById('date').value||today(),p=data.products[i];
+ if(!p||!Number.isFinite(qty)||qty<1)return alert('Informe uma quantidade válida.');
+ if(qty>p.stock)return alert('Estoque insuficiente. Disponível: '+p.stock+' unidades.');
+ p.stock-=qty;data.sales.push({id:Date.now(),name:p.name,qty,price:p.price,cost:p.cost,fee,area:fee===2?'Centro':fee===3?'Cachoeirinha':'Retirada',date});
+ save();document.getElementById('qty').value=1;document.getElementById('month').value=date.slice(0,7);document.getElementById('saleHint').textContent='Venda registrada e estoque atualizado.';render();
+});
+document.getElementById('goal').addEventListener('change',e=>{data.goal=Math.max(1,Number(e.target.value)||3000);save();render()});
+document.getElementById('month').addEventListener('change',render);
+document.getElementById('expense').addEventListener('change',e=>{const m=document.getElementById('month').value||thisMonth();data.expenses[m]=Math.max(0,Number(e.target.value)||0);save();render()});
+document.getElementById('export').addEventListener('click',()=>{
+ const lines=[['data','produto','quantidade','preco_unitario','custo_unitario','taxa_entrega','regiao'],...data.sales.map(s=>[s.date,s.name,s.qty,s.price,s.cost,s.fee,s.area])];
+ const csv=lines.map(row=>row.map(v=>'"'+String(v).replace(/"/g,'""')+'"').join(';')).join('\r\n');
+ const url=URL.createObjectURL(new Blob(['\ufeff'+csv],{type:'text/csv;charset=utf-8'})),a=document.createElement('a');a.href=url;a.download='atlantuz-vendas.csv';a.click();URL.revokeObjectURL(url);
+});
+document.getElementById('clear').addEventListener('click',()=>{if(!confirm('Apagar todo o histórico de vendas? O estoque atual será mantido.'))return;data.sales=[];save();render()});
+render();
+</script>
+</body></html>

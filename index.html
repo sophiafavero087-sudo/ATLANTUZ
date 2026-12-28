@@ -20,30 +20,99 @@ section{padding:18px 0 55px}.sectionhead{display:flex;justify-content:space-betw
 footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);font-size:12px}.foot{display:flex;justify-content:space-between;gap:20px;flex-wrap:wrap}.modalback{position:fixed;inset:0;background:#000b;z-index:30;display:none;justify-content:flex-end}.modalback.show{display:flex}.drawer{width:min(420px,100%);height:100%;background:#0a111d;padding:22px;overflow:auto;border-left:1px solid var(--line)}.drawerhead{display:flex;justify-content:space-between;align-items:center}.close{background:none;border:0;color:white;font-size:26px;cursor:pointer}.cartline{display:flex;justify-content:space-between;gap:10px;padding:14px 0;border-bottom:1px solid var(--line);font-size:13px}.qty{display:flex;gap:8px;align-items:center}.qty button{background:#172943;border:0;color:white;border-radius:6px;padding:4px 8px}.total{font-size:20px;font-weight:800;display:flex;justify-content:space-between;margin:22px 0}.checkout{width:100%}.empty{color:var(--muted);padding:25px 0;text-align:center}
 @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:55px 0 35px}.hero-art{min-height:220px}.bottle{font-size:95px}.strip{grid-template-columns:1fr;margin-bottom:40px}.products{grid-template-columns:repeat(2,1fr)}.sectionhead{align-items:start;flex-direction:column}.search{width:100%}}
 @media(max-width:380px){.products{grid-template-columns:1fr}}
+
+/* Layout visual baseado na referência enviada */
+body{background:#020306;color:#fff;font-family:'DM Sans',sans-serif}
+.wrap{width:min(1180px,96%)}
+header{background:#020306;border-bottom:3px solid #087cff}
+.nav{height:104px}
+.brand{font:italic 900 42px 'Barlow Condensed';letter-spacing:-1px;text-shadow:2px 3px #0755ce;gap:7px}
+.crown{width:48px;height:42px;background:linear-gradient(145deg,#28c7ff,#0062ff)}
+.navlinks{display:flex;gap:26px;color:#fff;font:700 17px 'Barlow Condensed';text-transform:uppercase}
+.navlinks a{padding:15px 18px;border-radius:14px}
+.navlinks a:first-child,.navlinks a:hover{background:#087cff}
+.cartbtn{font-size:24px;border-radius:50%;padding:9px 14px}
+.hero{position:relative;display:block;min-height:420px;padding:38px 34px;margin:0 auto 18px;overflow:hidden;border:2px solid #087cff;border-radius:0 0 20px 20px;background:radial-gradient(ellipse at 75% 50%,#087cff 0,#07316d 34%,#020713 70%),linear-gradient(110deg,#020713,#064c9c)}
+.hero:after{content:'🍺　🍻　🍺　🍺';position:absolute;right:2%;top:5%;font-size:clamp(70px,12vw,145px);letter-spacing:-20px;filter:drop-shadow(0 12px 14px #000);opacity:.95}
+.hero>div:first-child{position:relative;z-index:2;max-width:58%}
+.eyebrow{color:#39d7ff;font-size:15px;letter-spacing:2px}
+.hero h1{font:italic 900 clamp(55px,8vw,104px)/.83 'Barlow Condensed';letter-spacing:-2px;margin:16px 0;text-shadow:3px 4px #0755ce}
+.hero h1 em{color:#20d4ff}
+.hero p{color:#fff;font-weight:700;font-size:18px;text-shadow:1px 2px #000}
+.heroactions .primary{background:#087cff;border-radius:22px}
+.hero-art{display:none}
+.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px auto 24px}
+.strip div{border:2px solid #087cff;background:#05080e;border-radius:15px;padding:14px;text-align:center;font:700 17px 'Barlow Condensed';color:#fff}
+.strip strong{font-size:22px;color:#21cfff}
+section{padding:12px 0 28px}
+#catalogo .sectionhead{margin-bottom:12px}
+.sectionhead h2{font:italic 900 38px 'Barlow Condensed';text-transform:uppercase}
+.sectionhead p{color:#9eb7d6}
+.search{background:#080d17;border:2px solid #087cff}
+.filters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:16px 0 26px}
+.filter{min-height:94px;border:2px solid #087cff;border-radius:14px;background:#030509;color:white;font:700 17px 'Barlow Condensed';padding:10px 5px}
+.filter:before{display:block;font-size:28px;margin-bottom:5px}
+.filter:nth-child(1):before{content:'🍺'}.filter:nth-child(2):before{content:'🥃'}.filter:nth-child(3):before{content:'🍸'}.filter:nth-child(4):before{content:'🥃'}.filter:nth-child(5):before{content:'🥤'}.filter:nth-child(6):before{content:'💧'}.filter:nth-child(7):before{content:'🧊'}
+.filter.active{background:#087cff;border-color:#25caff;box-shadow:0 0 18px #087cff55}
+.products{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
+.product{background:#fff;color:#080a0e;border:0;border-radius:14px;padding:12px;box-shadow:0 5px 15px #0008}
+.product:hover{transform:translateY(-3px);border:0}
+.productpic{height:145px;background:#fff;font-size:88px}
+.product small{color:#087cff;font-weight:900}
+.product h3{font:700 20px 'Barlow Condensed';margin:5px 0;color:#080a0e}
+.product .desc{color:#555;min-height:0}
+.price{font:900 25px 'Barlow Condensed';margin:7px 0 10px;color:#050505}
+.add{background:#087cff;color:#fff;border:0;border-radius:24px;font:700 18px 'Barlow Condensed';padding:11px}
+.promo-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
+.promo{min-height:170px;border:2px solid #087cff;border-radius:20px;padding:22px;background:radial-gradient(circle at 20% 50%,#1265bd,#020b1b 72%);display:flex;align-items:center;justify-content:space-around;gap:10px;overflow:hidden}
+.promo .big{font:italic 900 clamp(30px,5vw,58px)/.9 'Barlow Condensed';text-transform:uppercase}
+.promo .emoji{font-size:clamp(45px,7vw,85px)}
+.promo em{color:#22d5ff;font-style:normal}
+.whatsapp-band{background:linear-gradient(100deg,#0064ed,#087cff);padding:18px 24px;border-radius:0 0 22px 22px;display:flex;align-items:center;justify-content:space-between;gap:15px;margin:12px calc((100% - 100vw)/2) 30px;padding-left:max(24px,calc((100vw - 1180px)/2));padding-right:max(24px,calc((100vw - 1180px)/2))}
+.whatsapp-band strong{font:italic 900 26px 'Barlow Condensed';display:block}
+.whatsapp-band span{font-size:14px;font-weight:700}
+.whatsapp-band a{background:#13b92c;color:white;border:2px solid #7dff83;border-radius:40px;padding:14px 22px;font-weight:900;white-space:nowrap}
+.notice{background:#080d17;border:1px solid #087cff;color:#c5d7ed}
+footer{border:0;background:#020306;padding:32px 0 45px;color:#fff}
+.foot{align-items:center}
+.foot .brand{font-size:34px}
+@media(max-width:760px){
+ .nav{height:78px}.brand{font-size:30px}.navlinks{display:none}
+ .hero{min-height:390px;padding:28px 18px}.hero>div:first-child{max-width:100%}.hero:after{right:-7%;top:45%;font-size:90px;opacity:.65}
+ .hero h1{font-size:60px}.strip{grid-template-columns:1fr}
+ .filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .products{grid-template-columns:repeat(2,minmax(0,1fr))}
+ .productpic{height:120px}.promo-banners{grid-template-columns:1fr}
+ .whatsapp-band{flex-direction:column;align-items:flex-start}
+}
+@media(max-width:380px){.products{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
 </style>
 </head>
+
 <body>
-<header><div class="wrap nav"><a class="brand" href="#"><i class="crown"></i>ATLANT<span>UZ</span></a><nav class="navlinks"><a href="#inicio">Início</a><a href="#catalogo">Bebidas</a><a href="#sobre">Sobre</a></nav><button class="cartbtn" onclick="openCart()">Meu pedido <b id="count">0</b></button></div></header>
-<main>
-<div class="wrap">
-<section class="hero" id="inicio"><div><div class="eyebrow">Bebidas • Conveniência • Delivery</div><h1>SUA NOITE.<br><em>NO SEU RITMO.</em></h1><p>Escolha suas bebidas favoritas e monte seu pedido sem complicação. A ATLANTUZ está chegando para deixar tudo mais prático.</p><div class="heroactions"><a class="primary" href="#catalogo">VER BEBIDAS ↗</a><a class="secondary" href="#sobre">Conheça a ATLANTUZ</a></div></div><div class="hero-art"><div class="bottle">🍾</div><div class="artlabel">ATLANTUZ • DELIVERY</div></div></section>
-<div class="strip"><div>⚡ <strong>Pedido simples</strong>Monte seu carrinho em poucos passos.</div><div>🧊 <strong>Bebida gelada</strong>Consulte disponibilidade no atendimento.</div><div>📲 <strong>Atendimento direto</strong>Finalize seu pedido pelo WhatsApp.</div></div>
-<section id="catalogo"><div class="sectionhead"><div><div class="eyebrow">Escolha o que combina com você</div><h2>CATÁLOGO DE BEBIDAS</h2><p>Os itens e valores abaixo são demonstrativos e precisam ser atualizados pela loja.</p></div><input class="search" id="search" placeholder="Buscar bebida..." oninput="renderProducts()"></div><div class="filters" id="filters"></div><div class="products" id="products"></div></section>
-<section id="sobre"><div class="notice"><strong>ATLANTUZ — em breve, mais perto de você.</strong><br>Este é o primeiro modelo funcional da loja. Antes de receber pedidos reais, configure o WhatsApp, endereço/região de entrega, horários, estoque e preços definitivos. Venda de bebidas alcoólicas somente para maiores de 18 anos. Não realizamos venda a menores.</div></section>
-</div>
-</main>
-<footer><div class="wrap foot"><a class="brand" href="#"><i class="crown"></i>ATLANT<span>UZ</span></a><span>© 2026 ATLANTUZ. Todos os direitos reservados.</span><span>Venda proibida para menores de 18 anos.</span></div></footer>
-<div class="modalback" id="modal" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Seu pedido</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div class="total"><span>Total demonstrativo</span><span id="total">R$ 0,00</span></div><button class="primary checkout" onclick="checkout()">Continuar pelo WhatsApp</button><p style="color:#91a0b8;font-size:11px;line-height:1.5">O número oficial da loja será configurado antes da abertura dos pedidos.</p></aside></div>
+<header><div class="wrap nav"><a class="brand" href="#inicio"><i class="crown"></i>ATLANT<span>UZ</span></a><nav class="navlinks"><a href="#inicio">⌂ Início</a><a href="#catalogo">♧ Produtos</a><a href="#delivery">🛵 Delivery</a><a href="#promocoes">♢ Promoções</a><a href="#contato">✉ Contato</a></nav><button class="cartbtn" onclick="openCart()">🛒 <b id="count">0</b></button></div></header>
+<main><div class="wrap">
+<section class="hero" id="inicio"><div><div class="eyebrow">DISTRIBUIDORA DE BEBIDAS</div><h1>ATLANTUZ<br><em>SUA NOITE COMEÇA AQUI!</em></h1><p>❄ GELO SEMPRE GELADO　　🛵 DELIVERY RÁPIDO　　🏅 PREÇOS IMBATÍVEIS</p><div class="heroactions"><a class="primary" href="#catalogo">VER PRODUTOS ↓</a></div></div></section>
+<div class="filters" id="filters"></div>
+<section id="catalogo"><div class="sectionhead"><div><div class="eyebrow">ESCOLHA SUA BEBIDA</div><h2>〽 PRODUTOS EM DESTAQUE</h2><p>Preços ilustrativos — confirme disponibilidade e valores antes do pedido.</p></div><input class="search" id="search" placeholder="Buscar produto..." oninput="renderProducts()"></div><div class="products" id="products"></div></section>
+<div class="promo-banners" id="promocoes"><div class="promo"><span class="emoji">🧊🍾</span><div class="big">GELO<br> TÁ SEMPRE<br><em>GARANTIDO!</em></div></div><div class="promo" id="delivery"><span class="emoji">🛵</span><div class="big">DELIVERY<br><em>RÁPIDO</em><br><small style="font-size:20px">Bebida gelada até você!</small></div></div></div>
+<div class="whatsapp-band" id="contato"><div><strong>📲 FAÇA SEU PEDIDO AGORA!</strong><span>Clique no botão e fale conosco pelo WhatsApp</span></div><a href="#contato" onclick="checkout();return false">☏ Chamar no WhatsApp →</a></div>
+<section id="sobre"><div class="notice"><strong>ATLANTUZ — distribuidora de bebidas.</strong><br>Catálogo e preços demonstrativos. Endereço, horário, formas de pagamento, área de entrega e WhatsApp serão confirmados antes de abrir os pedidos. Venda de bebidas alcoólicas proibida para menores de 18 anos.</div></section>
+</div></main>
+<footer><div class="wrap foot"><a class="brand" href="#"><i class="crown"></i>ATLANT<span>UZ</span></a><span>📍 Localização e área de entrega a confirmar</span><span>◷ Horário a confirmar</span><span>© 2026 ATLANTUZ • +18</span></div></footer>
+<div class="modalback" id="modal" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Seu pedido</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div class="total"><span>Total demonstrativo</span><span id="total">R$ 0,00</span></div><button class="primary checkout" onclick="checkout()">Continuar pelo WhatsApp</button><p style="color:#91a0b8;font-size:11px;line-height:1.5">WhatsApp oficial será configurado antes de receber pedidos.</p></aside></div>
 <script>
 const catalog=[
-{id:1,name:'Cerveja Pilsen',cat:'Cervejas',price:5.99,emoji:'🍺',desc:'Lata • preço demonstrativo'},
-{id:2,name:'Cerveja Premium',cat:'Cervejas',price:7.99,emoji:'🍻',desc:'Long neck • preço demonstrativo'},
-{id:3,name:'Refrigerante',cat:'Sem álcool',price:8.99,emoji:'🥤',desc:'Garrafa • preço demonstrativo'},
-{id:4,name:'Água mineral',cat:'Sem álcool',price:3.00,emoji:'💧',desc:'Garrafa • preço demonstrativo'},
-{id:5,name:'Energético',cat:'Energéticos',price:11.99,emoji:'⚡',desc:'Lata • preço demonstrativo'},
-{id:6,name:'Suco',cat:'Sem álcool',price:7.00,emoji:'🧃',desc:'Unidade • preço demonstrativo'},
-{id:7,name:'Vinho',cat:'Destilados e outros',price:39.90,emoji:'🍷',desc:'Garrafa • preço demonstrativo'},
-{id:8,name:'Gelo',cat:'Complementos',price:8.00,emoji:'🧊',desc:'Pacote • preço demonstrativo'}
+{id:1,name:'Heineken Long Neck',cat:'Cervejas',price:7.50,emoji:'🍾',desc:'Preço ilustrativo'},
+{id:2,name:'Brahma 600ml',cat:'Cervejas',price:7.00,emoji:'🍺',desc:'Preço ilustrativo'},
+{id:3,name:'Skol 600ml',cat:'Cervejas',price:6.50,emoji:'🍺',desc:'Preço ilustrativo'},
+{id:4,name:'Budweiser 600ml',cat:'Cervejas',price:8.00,emoji:'🍺',desc:'Preço ilustrativo'},
+{id:5,name:'Antarctica 600ml',cat:'Cervejas',price:6.50,emoji:'🍺',desc:'Preço ilustrativo'},
+{id:6,name:'Vodka',cat:'Destilados',price:0,emoji:'🍸',desc:'Consulte preço'},
+{id:7,name:'Whisky',cat:'Whiskies',price:0,emoji:'🥃',desc:'Consulte preço'},
+{id:8,name:'Refrigerantes',cat:'Refrigerantes',price:0,emoji:'🥤',desc:'Consulte preço'},
+{id:9,name:'Água mineral',cat:'Águas',price:0,emoji:'💧',desc:'Consulte preço'},
+{id:10,name:'Gelo',cat:'Gelo',price:0,emoji:'🧊',desc:'Consulte preço'}
 ];
 let category='Todos',cart={};
 const money=n=>n.toLocaleString('pt-BR',{style:'currency',currency:'BRL'});
@@ -54,7 +123,7 @@ function add(id){cart[id]=(cart[id]||0)+1;updateCart()}
 function change(id,d){cart[id]=(cart[id]||0)+d;if(cart[id]<=0)delete cart[id];updateCart()}
 function updateCart(){let entries=Object.entries(cart);document.getElementById('count').textContent=entries.reduce((s,[id,n])=>s+n,0);document.getElementById('cartitems').innerHTML=entries.length?entries.map(([id,n])=>{let p=catalog.find(x=>x.id==id);return '<div class="cartline"><div><strong>'+p.name+'</strong><br><span style="color:#91a0b8">'+money(p.price)+' cada</span></div><div class="qty"><button onclick="change('+id+',-1)">−</button>'+n+'<button onclick="change('+id+',1)">+</button></div></div>'}).join(''):'<div class="empty">Seu carrinho está vazio.</div>';let sum=entries.reduce((s,[id,n])=>s+catalog.find(p=>p.id==id).price*n,0);document.getElementById('total').textContent=money(sum)}
 function openCart(){document.getElementById('modal').classList.add('show')}function closeCart(){document.getElementById('modal').classList.remove('show')}
-function checkout(){if(!Object.keys(cart).length){alert('Adicione algum produto ao pedido.');return}alert('O catálogo já está montado! Para ativar pedidos, falta configurar o número de WhatsApp oficial da ATLANTUZ e confirmar os produtos e preços reais.');}
+function checkout(){if(!Object.keys(cart).length){alert('Adicione algum produto ao pedido.');return}alert('O WhatsApp oficial ainda precisa ser configurado.');}
 renderFilters();renderProducts();updateCart();
 </script>
 </body></html>

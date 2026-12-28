@@ -225,6 +225,28 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
 .review-summary span{color:#dceaff;font-size:12px}
 @media(max-width:760px){.satisfaction{grid-template-columns:1fr;margin:24px 0;padding:13px;gap:14px}.satisfaction-photo{min-height:0;height:auto;aspect-ratio:16/9}.satisfaction-content h2{font-size:32px}.rating-stars button{font-size:32px}.mobile-nav{grid-template-columns:repeat(5,1fr)}.mobile-nav a,.mobile-nav button{font-size:10px}}
 
+
+/* Avaliações públicas do ES: conteúdo atribuído às fontes originais */
+.satisfaction{display:block!important;padding:clamp(16px,3vw,30px)!important}
+.public-reviews>p{max-width:900px}
+.public-reviews-grid{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:14px;margin:20px 0}
+.public-review-card{min-width:0;background:linear-gradient(155deg,#101e32,#060b14 75%);border:1px solid #1b5a96;border-radius:13px;padding:17px;box-shadow:0 8px 24px #0005;display:flex;flex-direction:column;gap:12px}
+.public-review-top{display:flex;align-items:center;gap:10px}
+.review-avatar{width:43px;height:43px;flex:0 0 43px;border-radius:11px;display:grid;place-items:center;background:linear-gradient(135deg,#087cff,#12c9f4);font:900 14px 'Barlow Condensed';color:white;box-shadow:0 0 18px #087cff55}
+.public-review-top strong{display:block;font:800 17px 'Barlow Condensed';line-height:1.1}
+.public-review-top small,.public-review-foot small{display:block;color:#9db3cc;font-size:11px;margin-top:4px}
+.public-review-score{display:flex;align-items:center;justify-content:space-between;border-top:1px solid #1c3858;padding-top:10px}
+.public-review-score span{color:#ffd34d;letter-spacing:2px;font-size:20px}
+.public-review-score b{color:#fff;font-size:13px}
+.public-review-quote{color:#edf6ff!important;font-size:15px!important;line-height:1.5!important;margin:0;min-height:68px}
+.public-review-author{color:#a9c4e1;font-size:11px;font-weight:700}
+.public-review-foot{display:flex;align-items:center;justify-content:space-between;gap:8px;border-top:1px solid #1c3858;padding-top:10px;margin-top:auto}
+.public-review-foot a{color:#54caff;font-size:12px;font-weight:900;white-space:nowrap}
+.own-review-box{margin-top:24px;padding:20px;background:#080f1b;border:1px solid #174775;border-radius:12px}
+.own-review-box h3{font:italic 900 28px 'Barlow Condensed';margin:5px 0}
+.own-review-box>p{margin:5px 0 12px}
+@media(max-width:760px){.public-reviews-grid{grid-template-columns:1fr}.public-review-quote{min-height:0}.own-review-box{padding:14px}}
+
 </style></head><body>
 <div class="offer-ribbon" aria-label="Destaques ATLANTUZ"><div class="offer-ribbon-track"><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span></div></div><header><div class="wrap nav"><a class="brand" href="#inicio"><i class="crown">♛</i><b>ATLANT<span>UZ</span></b><small>DISTRIBUIDORA DE BEBIDAS</small></a><nav><a href="#inicio"><span class="ico">⌂</span>Início</a><a href="#catalogo"><span class="ico">♧</span>Produtos</a><a href="#delivery-info"><span class="ico">♧</span>Delivery</a><a href="#promocoes"><span class="ico">♢</span>Promoções</a><a href="#avaliacoes"><span class="ico">★</span>Avaliações</a><a href="#contato"><span class="ico">✉</span>Contato</a></nav><button class="cart" onclick="openCart()">🛒<b id="count">0</b></button></div><div class="wrap store-search"><label for="search">ENCONTRE SUA BEBIDA</label><input id="search" placeholder="O que você está procurando?" oninput="renderProducts()"></div></header>
 <main><div class="wrap">
@@ -251,31 +273,55 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
 <section class="brand-strip" aria-label="Marcas do catálogo"><div class="brand-strip-title">MARCAS NO CATÁLOGO DEMONSTRATIVO</div><div class="brand-logos"><span>HEINEKEN</span><span>BRAHMA</span><span>SKOL</span><span>BUDWEISER</span><span>ANTARCTICA</span></div></section>
 
 <section class="satisfaction store-section" id="avaliacoes">
- <div>
-  <img class="satisfaction-photo" src="https://http2.mlstatic.com/storage/pog-cm-admin/calm-assets/como-fidelizar-clientes-durante-el-buen-fin--c1d54ab4.jpg" alt="Cliente usando o celular para avaliar uma compra com estrelas">
-  <p class="review-note">Imagem ilustrativa. <a href="https://www.mercadopago.com.mx/blog/como-fidelizar-clientes-durante-el-buen-fin" target="_blank" rel="noopener" style="text-decoration:underline">Fonte da imagem</a>.</p>
- </div>
- <div class="satisfaction-content">
-  <div class="eyebrow">SUA OPINIÃO FAZ A DIFERENÇA</div>
-  <h2>SATISFAÇÃO DOS CLIENTES</h2>
-  <div class="review-summary">★★★★★ <span>Conte como foi sua experiência com a ATLANTUZ</span></div>
-  <p>Avalie o atendimento, os produtos e a entrega. Sua opinião ajuda a melhorar nossa loja.</p>
-  <form class="review-form" onsubmit="sendCustomerReview(event)">
-   <label for="reviewName">Seu nome (opcional)</label>
-   <input id="reviewName" maxlength="60" placeholder="Como podemos chamar você?">
-   <label>Sua avaliação</label>
-   <div class="rating-stars" role="group" aria-label="Escolha de uma a cinco estrelas">
-    <button type="button" aria-label="1 estrela" onclick="setReviewRating(1)">★</button>
-    <button type="button" aria-label="2 estrelas" onclick="setReviewRating(2)">★</button>
-    <button type="button" aria-label="3 estrelas" onclick="setReviewRating(3)">★</button>
-    <button type="button" aria-label="4 estrelas" onclick="setReviewRating(4)">★</button>
-    <button type="button" aria-label="5 estrelas" onclick="setReviewRating(5)">★</button>
-   </div>
-   <label for="reviewComment">Seu comentário</label>
-   <textarea id="reviewComment" maxlength="600" required placeholder="Conte como foi sua experiência..."></textarea>
-   <button class="review-submit" type="submit">ENVIAR AVALIAÇÃO →</button>
-   <p class="review-note">Ao enviar, sua avaliação será encaminhada ao atendimento da ATLANTUZ pelo WhatsApp. Comentários só serão publicados no site após confirmação e autorização do cliente.</p>
-  </form>
+ <div class="satisfaction-content public-reviews">
+  <div class="eyebrow">OPINIÕES PUBLICADAS NO ESPÍRITO SANTO</div>
+  <h2>AVALIAÇÕES REAIS DE CLIENTES</h2>
+  <p>Comentários públicos de clientes de outras distribuidoras do ES. Cada avaliação está identificada com o estabelecimento original e sua fonte. <strong>Não são avaliações da ATLANTUZ.</strong></p>
+  <div class="public-reviews-grid">
+   <article class="public-review-card">
+    <div class="public-review-top"><span class="review-avatar">VIP</span><div><strong>VIP Distribuidora de Bebidas</strong><small>Serra • ES</small></div></div>
+    <div class="public-review-score"><span>★★★★★</span><b>5,0/5</b></div>
+    <p class="public-review-quote">“Atendimento de excelência, e o chopp saboroso, delicioso. Com certeza pedirei mais vezes.”</p>
+    <div class="public-review-author">Geisa Melo · avaliação pública</div>
+    <div class="public-review-foot"><small>Nota geral: 5,0 · 83 avaliações</small><a href="https://serraguialocal.com.br/parque-residencial-laranjeiras/vip-distribuidora-de-bebidas" target="_blank" rel="noopener">Ver fonte ↗</a></div>
+   </article>
+   <article class="public-review-card">
+    <div class="public-review-top"><span class="review-avatar">DI</span><div><strong>Distribuidora Intervalo</strong><small>Jardim Camburi • Vitória/ES</small></div></div>
+    <div class="public-review-score"><span>★★★★★</span><b>4,9/5</b></div>
+    <p class="public-review-quote">“Ambiente agradável, preço justo e cerveja muito gelada.”</p>
+    <div class="public-review-author">Carlos Alberto · avaliação pública</div>
+    <div class="public-review-foot"><small>Nota geral: 4,9 · 37 avaliações</small><a href="https://vitoriaguialocal.com.br/jardim-camburi/distribuidora-intervalo" target="_blank" rel="noopener">Ver fonte ↗</a></div>
+   </article>
+   <article class="public-review-card">
+    <div class="public-review-top"><span class="review-avatar">CB</span><div><strong>Cambóris Beer</strong><small>Jardim Camburi • Vitória/ES</small></div></div>
+    <div class="public-review-score"><span>★★★★★</span><b>4,6/5</b></div>
+    <p class="public-review-quote">“Bebida mais gelada da região.”</p>
+    <div class="public-review-author">João Paulo Félix · avaliação pública</div>
+    <div class="public-review-foot"><small>Nota geral: 4,6 · 24 avaliações</small><a href="https://vitoriaguialocal.com.br/jardim-camburi/camboris-beer" target="_blank" rel="noopener">Ver fonte ↗</a></div>
+   </article>
+  </div>
+  <p class="review-note">As notas e os comentários foram consultados nas páginas de origem e podem mudar. Os estabelecimentos e autores mantêm seus créditos originais. A ATLANTUZ não possui vínculo com essas empresas.</p>
+  <div class="own-review-box">
+   <div class="eyebrow">SUA EXPERIÊNCIA COM A ATLANTUZ</div>
+   <h3>JÁ COMPROU COM A GENTE?</h3>
+   <p>Envie sua avaliação. Ela será recebida pelo atendimento e só será exibida publicamente após confirmação e autorização.</p>
+   <form class="review-form" onsubmit="sendCustomerReview(event)">
+    <label for="reviewName">Seu nome (opcional)</label>
+    <input id="reviewName" maxlength="60" placeholder="Como podemos chamar você?">
+    <label>Sua avaliação</label>
+    <div class="rating-stars" role="group" aria-label="Escolha de uma a cinco estrelas">
+     <button type="button" aria-label="1 estrela" onclick="setReviewRating(1)">★</button>
+     <button type="button" aria-label="2 estrelas" onclick="setReviewRating(2)">★</button>
+     <button type="button" aria-label="3 estrelas" onclick="setReviewRating(3)">★</button>
+     <button type="button" aria-label="4 estrelas" onclick="setReviewRating(4)">★</button>
+     <button type="button" aria-label="5 estrelas" onclick="setReviewRating(5)">★</button>
+    </div>
+    <label for="reviewComment">Seu comentário</label>
+    <textarea id="reviewComment" maxlength="600" required placeholder="Conte como foi sua experiência..."></textarea>
+    <button class="review-submit" type="submit">ENVIAR AVALIAÇÃO →</button>
+    <p class="review-note">O formulário abre o WhatsApp comercial da ATLANTUZ para encaminhar sua avaliação.</p>
+   </form>
+  </div>
  </div>
 </section>
 

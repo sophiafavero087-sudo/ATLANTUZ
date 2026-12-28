@@ -526,36 +526,61 @@ renderFilters();renderProducts();renderShowcase();updateCart();renderCustomerRev
  targets.forEach(el=>observer.observe(el));
 })();
 
-/* Buzina ATLANTUZ: áudio sintetizado localmente; inicia no primeiro gesto permitido pelo navegador. */
+/* Buzina ATLANTUZ: inicialização após o botão estar no HTML. */
 (function(){
  const control=document.getElementById('soundControl');
  const label=document.getElementById('soundLabel');
  const icon=document.getElementById('soundIcon');
  if(!control)return;
- let enabled=true,played=false,audioContext=null;
- function paint(){control.setAttribute('aria-pressed',enabled?'true':'false');label.textContent=enabled?'Buzina ligada':'Som desligado';icon.textContent=enabled?'🔊':'🔇';control.title=enabled?'A buzina toca no primeiro toque na página':'Toque para ativar a buzina';}
- function horn(){
+ let enabled=true,played=false,ctx=null;
+ function paint(){
+  control.setAttribute('aria-pressed',enabled?'true':'false');
+  label.textContent=enabled?'Buzina ligada':'Som desligado';
+  icon.textContent=enabled?'🔊':'🔇';
+ }
+ async function horn(){
   if(!enabled||played)return;
   const AC=window.AudioContext||window.webkitAudioContext;
-  if(!AC)return;
+  if(!AC){label.textContent='Áudio não suportado';return}
   try{
-   audioContext=audioContext||new AC();
-   if(audioContext.state==='suspended')audioContext.resume();
-   const now=audioContext.currentTime;
-   const master=audioContext.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.20,now+.045);master.gain.setValueAtTime(.16,now+.34);master.gain.exponentialRampToValueAtTime(.0001,now+.72);
-   const filter=audioContext.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(1250,now);filter.Q.value=.7;
-   master.connect(filter);filter.connect(audioContext.destination);
-   [392,494].forEach((freq,index)=>{const osc=audioContext.createOscillator();const gain=audioContext.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(freq,now);osc.frequency.linearRampToValueAtTime(freq*1.015,now+.5);gain.gain.setValueAtTime(index===0?.62:.48,now);osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+.74)});
+   ctx=ctx||new AC();
+   if(ctx.state==='suspended')await ctx.resume();
+   const now=ctx.currentTime;
+   const master=ctx.createGain();
+   const filter=ctx.createBiquadFilter();
+   filter.type='lowpass';filter.frequency.value=1500;filter.Q.value=.8;
+   master.gain.setValueAtTime(.0001,now);
+   master.gain.exponentialRampToValueAtTime(.32,now+.04);
+   master.gain.setValueAtTime(.28,now+.38);
+   master.gain.exponentialRampToValueAtTime(.0001,now+.9);
+   master.connect(filter);filter.connect(ctx.destination);
+   [392,494].forEach((freq,i)=>{
+    const osc=ctx.createOscillator(),gain=ctx.createGain();
+    osc.type='sawtooth';osc.frequency.setValueAtTime(freq,now);
+    gain.gain.value=i===0?.65:.5;
+    osc.connect(gain);gain.connect(master);
+    osc.start(now);osc.stop(now+.92);
+   });
    played=true;
-  }catch(e){/* áudio indisponível: o site continua funcionando normalmente */}
+  }catch(error){label.textContent='Toque para tentar o som';played=false}
  }
- function firstGesture(){if(enabled&&!played)horn();window.removeEventListener('pointerdown',firstGesture,true);window.removeEventListener('keydown',firstGesture,true)}
+ function firstGesture(event){
+  if(control.contains(event.target))return;
+  if(enabled&&!played)horn();
+  window.removeEventListener('pointerdown',firstGesture,true);
+  window.removeEventListener('keydown',firstGesture,true);
+ }
  window.addEventListener('pointerdown',firstGesture,true);
  window.addEventListener('keydown',firstGesture,true);
- control.addEventListener('click',function(){enabled=!enabled;if(enabled){played=false;horn()}paint()});
+ control.addEventListener('click',async()=>{
+  if(!enabled){enabled=true;played=false;paint();await horn();return}
+  if(!played){await horn();return}
+  enabled=false;paint();
+ });
  paint();
-})();
+})();;
 
-</script>
 <button class="sound-control" id="soundControl" type="button" aria-label="Ativar ou desativar a buzina da ATLANTUZ" aria-pressed="true" title="A buzina toca no primeiro toque na página"><span class="sound-icon" id="soundIcon">🔊</span><span id="soundLabel">Buzina ligada</span></button>
+</script>
+
 </body></html>

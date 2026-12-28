@@ -247,6 +247,18 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
 .own-review-box>p{margin:5px 0 12px}
 @media(max-width:760px){.public-reviews-grid{grid-template-columns:1fr}.public-review-quote{min-height:0}.own-review-box{padding:14px}}
 
+
+/* Avaliações enviadas pelos clientes, exibidas e salvas no navegador */
+.customer-reviews-list{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:10px;margin:14px 0}
+.customer-review-card{background:#050b15;border:1px solid #1c4e7d;border-radius:10px;padding:13px;min-width:0}
+.customer-review-head{display:flex;justify-content:space-between;align-items:center;gap:8px}
+.customer-review-head strong{font:800 16px 'Barlow Condensed';color:#fff}
+.customer-review-head small{font-size:10px;color:#8fa9c5}
+.customer-review-stars{color:#ffd34d;letter-spacing:2px;font-size:18px;margin:7px 0}
+.customer-review-card p{margin:0;color:#dceaff;font-size:13px;line-height:1.5;overflow-wrap:anywhere}
+.customer-reviews-empty{grid-column:1/-1;margin:0!important;padding:12px;background:#050b15;border:1px dashed #315071;border-radius:9px;color:#a9bdd5!important}
+@media(max-width:760px){.customer-reviews-list{grid-template-columns:1fr}}
+
 </style></head><body>
 <div class="offer-ribbon" aria-label="Destaques ATLANTUZ"><div class="offer-ribbon-track"><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span></div></div><header><div class="wrap nav"><a class="brand" href="#inicio"><i class="crown">♛</i><b>ATLANT<span>UZ</span></b><small>DISTRIBUIDORA DE BEBIDAS</small></a><nav><a href="#inicio"><span class="ico">⌂</span>Início</a><a href="#catalogo"><span class="ico">♧</span>Produtos</a><a href="#delivery-info"><span class="ico">♧</span>Delivery</a><a href="#promocoes"><span class="ico">♢</span>Promoções</a><a href="#avaliacoes"><span class="ico">★</span>Avaliações</a><a href="#contato"><span class="ico">✉</span>Contato</a></nav><button class="cart" onclick="openCart()">🛒<b id="count">0</b></button></div><div class="wrap store-search"><label for="search">ENCONTRE SUA BEBIDA</label><input id="search" placeholder="O que você está procurando?" oninput="renderProducts()"></div></header>
 <main><div class="wrap">
@@ -304,7 +316,8 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
   <div class="own-review-box">
    <div class="eyebrow">SUA EXPERIÊNCIA COM A ATLANTUZ</div>
    <h3>JÁ COMPROU COM A GENTE?</h3>
-   <p>Envie sua avaliação. Ela será recebida pelo atendimento e só será exibida publicamente após confirmação e autorização.</p>
+   <p>Envie sua avaliação e veja o comentário aparecer nesta página. As avaliações ficam salvas neste navegador.</p>
+   <div id="customerReviewsList" class="customer-reviews-list" aria-live="polite"></div>
    <form class="review-form" onsubmit="sendCustomerReview(event)">
     <label for="reviewName">Seu nome (opcional)</label>
     <input id="reviewName" maxlength="60" placeholder="Como podemos chamar você?">
@@ -377,8 +390,11 @@ const whatsappNumber='5527992727292';function openWhatsapp(){window.open('https:
 
 
 let selectedReviewRating=0;
+const CUSTOMER_REVIEWS_KEY='atlantuz_customer_reviews_v1';
 function setReviewRating(value){selectedReviewRating=value;document.querySelectorAll('.rating-stars button').forEach((button,index)=>{button.classList.toggle('selected',index<value);button.setAttribute('aria-pressed',index<value?'true':'false')})}
-function sendCustomerReview(event){event.preventDefault();const comment=document.getElementById('reviewComment').value.trim();const name=document.getElementById('reviewName').value.trim();if(!selectedReviewRating){alert('Escolha uma nota de 1 a 5 estrelas.');return}if(!comment){alert('Escreva um comentário antes de enviar.');return}const message='AVALIAÇÃO DE CLIENTE — ATLANTUZ\\nNome: '+(name||'Não informado')+'\\nNota: '+selectedReviewRating+'/5 estrelas\\nComentário: '+comment+'\\n\\nRecebido pelo formulário de satisfação do site.';window.open('https://wa.me/'+whatsappNumber+'?text='+encodeURIComponent(message),'_blank','noopener')}
+function getCustomerReviews(){try{return JSON.parse(localStorage.getItem(CUSTOMER_REVIEWS_KEY)||'[]')}catch(error){return []}}
+function renderCustomerReviews(){const list=document.getElementById('customerReviewsList');if(!list)return;const reviews=getCustomerReviews();list.replaceChildren();if(!reviews.length){const empty=document.createElement('p');empty.className='customer-reviews-empty';empty.textContent='Ainda não há avaliações enviadas por clientes neste navegador. Seja o primeiro!';list.appendChild(empty);return}reviews.slice().reverse().forEach(review=>{const card=document.createElement('article');card.className='customer-review-card';const head=document.createElement('div');head.className='customer-review-head';const author=document.createElement('strong');author.textContent=review.name||'Cliente ATLANTUZ';const date=document.createElement('small');date.textContent=new Date(review.date).toLocaleDateString('pt-BR');head.append(author,date);const stars=document.createElement('div');stars.className='customer-review-stars';stars.textContent='★'.repeat(review.rating)+'☆'.repeat(5-review.rating);const comment=document.createElement('p');comment.textContent=review.comment;card.append(head,stars,comment);list.appendChild(card)})}
+function sendCustomerReview(event){event.preventDefault();const comment=document.getElementById('reviewComment').value.trim();const name=document.getElementById('reviewName').value.trim();if(!selectedReviewRating){alert('Escolha uma nota de 1 a 5 estrelas.');return}if(!comment){alert('Escreva um comentário antes de enviar.');return}const reviews=getCustomerReviews();reviews.push({name:name.slice(0,60),rating:selectedReviewRating,comment:comment.slice(0,600),date:new Date().toISOString()});try{localStorage.setItem(CUSTOMER_REVIEWS_KEY,JSON.stringify(reviews))}catch(error){alert('Não foi possível salvar a avaliação neste navegador.');return}document.getElementById('reviewComment').value='';document.getElementById('reviewName').value='';selectedReviewRating=0;setReviewRating(0);renderCustomerReviews();showToast('Sua avaliação foi publicada nesta página!')}
 
 /* Carrossel manual: arraste para o lado ou use as setas */
 let activeBanner=0;
@@ -387,7 +403,7 @@ function moveBanner(direction){showBanner(activeBanner+direction)}
 (function(){const track=document.querySelector('.promo-track');if(!track)return;track.addEventListener('scroll',()=>{const next=Math.max(0,Math.min(1,Math.round(track.scrollLeft/Math.max(1,track.clientWidth))));if(next!==activeBanner){activeBanner=next;document.querySelectorAll('.promo-dots i').forEach((dot,i)=>dot.classList.toggle('active',i===activeBanner))}},{passive:true})})();
 function createHeroSnow(){const layer=document.getElementById('heroSnow');if(!layer)return;layer.innerHTML='';for(let i=0;i<48;i++){const flake=document.createElement('i');flake.className='snowflake';flake.style.setProperty('--x',(Math.random()*100)+'%');flake.style.setProperty('--size',(2+Math.random()*5)+'px');flake.style.setProperty('--opacity',(0.35+Math.random()*0.6).toFixed(2));flake.style.setProperty('--duration',(5+Math.random()*8)+'s');flake.style.setProperty('--delay',(-Math.random()*12)+'s');flake.style.setProperty('--drift',(Math.random()*70-35)+'px');layer.appendChild(flake)}}
 createHeroSnow();
-renderFilters();renderProducts();renderShowcase();updateCart();
+renderFilters();renderProducts();renderShowcase();updateCart();renderCustomerReviews();
 
 /* Animação de entrada ao rolar a página */
 (function(){

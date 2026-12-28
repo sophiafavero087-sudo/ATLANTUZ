@@ -21,60 +21,45 @@ footer{border-top:1px solid var(--line);padding:30px 0 45px;color:var(--muted);f
 @media(max-width:760px){.navlinks{display:none}.hero{grid-template-columns:1fr;padding:55px 0 35px}.hero-art{min-height:220px}.bottle{font-size:95px}.strip{grid-template-columns:1fr;margin-bottom:40px}.products{grid-template-columns:repeat(2,1fr)}.sectionhead{align-items:start;flex-direction:column}.search{width:100%}}
 @media(max-width:380px){.products{grid-template-columns:1fr}}
 
-/* Layout visual baseado na referência enviada */
-body{background:#020306;color:#fff;font-family:'DM Sans',sans-serif}
+
+/* Correcoes visuais mobile e imagens */
+body{background:#020306}
 .wrap{width:min(1180px,96%)}
 header{background:#020306;border-bottom:3px solid #087cff}
-.nav{height:104px}
-.brand{font:italic 900 42px 'Barlow Condensed';letter-spacing:-1px;text-shadow:2px 3px #0755ce;gap:7px}
-.crown{width:48px;height:42px;background:linear-gradient(145deg,#28c7ff,#0062ff)}
-.navlinks{display:flex;gap:26px;color:#fff;font:700 17px 'Barlow Condensed';text-transform:uppercase}
-.navlinks a{padding:15px 18px;border-radius:14px}
-.navlinks a:first-child,.navlinks a:hover{background:#087cff}
-.cartbtn{font-size:24px;border-radius:50%;padding:9px 14px}
-.hero{position:relative;display:block;min-height:420px;padding:38px 34px;margin:0 auto 18px;overflow:hidden;border:2px solid #087cff;border-radius:0 0 20px 20px;background:radial-gradient(ellipse at 75% 50%,#087cff 0,#07316d 34%,#020713 70%),linear-gradient(110deg,#020713,#064c9c)}
-.hero:after{content:'';position:absolute;right:1%;top:5%;width:46%;height:90%;background:url('https://www.aplickadesivos.com.br/media/sig_ekO2lVNkAY/produtos/rotulos-adesivos-para-industria-de-bebidas/rotulos-adesivos-para-industria-de-bebidas-04.png') center/contain no-repeat;filter:drop-shadow(0 14px 18px #000);opacity:1}
-.hero{background-image:linear-gradient(90deg,#020713 0%,#03142b 42%,#063d80aa 100%),url('https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/95b455168164165.6435c5ea616a2.png');background-size:cover;background-position:center}
-.hero>div:first-child{position:relative;z-index:2;max-width:58%}
-.eyebrow{color:#39d7ff;font-size:15px;letter-spacing:2px}
-.hero h1{font:italic 900 clamp(55px,8vw,104px)/.83 'Barlow Condensed';letter-spacing:-2px;margin:16px 0;text-shadow:3px 4px #0755ce}
+.nav{height:92px}
+.brand{font:italic 900 40px 'Barlow Condensed';letter-spacing:-1px}
+.crown{width:48px;height:42px}
+.hero{min-height:390px;height:410px;padding:26px 24px;margin:0 auto 14px;border:2px solid #087cff;border-radius:0 0 20px 20px;display:flex;align-items:center;overflow:hidden;background:radial-gradient(ellipse at 78% 45%,#087cff 0,#07316d 37%,#020713 75%)}
+.hero:after{content:'';position:absolute;right:0;top:4%;width:48%;height:92%;background:url('https://byfood.s3-sa-east-1.amazonaws.com/files/backend/empresas/1860/produtos/600_ml-d09eb00022f52152f6f8a9999487115d_n.jpg') center/contain no-repeat;filter:drop-shadow(0 12px 16px #000);opacity:1}
+.hero{background-image:linear-gradient(90deg,#020713 0%,#03142b 42%,#063d8055 100%)}
+.hero>div:first-child{position:relative;z-index:2;width:55%;max-width:55%}
+.hero h1{font:italic 900 clamp(52px,7vw,88px)/.86 'Barlow Condensed';letter-spacing:-2px;margin:14px 0;text-shadow:3px 4px #0755ce}
 .hero h1 em{color:#20d4ff}
-.hero p{color:#fff;font-weight:700;font-size:18px;text-shadow:1px 2px #000}
-.heroactions .primary{background:#087cff;border-radius:22px}
+.hero p{font-size:16px;line-height:1.5;color:#fff;font-weight:800}
+.heroactions .primary{display:inline-block;background:#087cff;border-radius:24px;padding:14px 22px}
 .hero-art{display:none}
-.strip{display:grid;grid-template-columns:repeat(3,1fr);gap:10px;margin:12px auto 24px}
-.strip div{border:2px solid #087cff;background:#05080e;border-radius:15px;padding:14px;text-align:center;font:700 17px 'Barlow Condensed';color:#fff}
-.strip strong{font-size:22px;color:#21cfff}
-section{padding:12px 0 28px}
-#catalogo .sectionhead{margin-bottom:12px}
-.sectionhead h2{font:italic 900 38px 'Barlow Condensed';text-transform:uppercase}
-.sectionhead p{color:#9eb7d6}
-.search{background:#080d17;border:2px solid #087cff}
-.filters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:10px;margin:16px 0 26px}
-.filter{min-height:94px;border:2px solid #087cff;border-radius:14px;background:#030509;color:white;font:700 17px 'Barlow Condensed';padding:10px 5px}
-.filter:before{display:block;font-size:28px;margin-bottom:5px}
-.filter:nth-child(1):before{content:'🍺'}.filter:nth-child(2):before{content:'🥃'}.filter:nth-child(3):before{content:'🍸'}.filter:nth-child(4):before{content:'🥃'}.filter:nth-child(5):before{content:'🥤'}.filter:nth-child(6):before{content:'💧'}.filter:nth-child(7):before{content:'🧊'}
-.filter.active{background:#087cff;border-color:#25caff;box-shadow:0 0 18px #087cff55}
+.filters{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));gap:9px;margin:12px 0 25px}
+.filter{min-height:88px;border:2px solid #087cff;border-radius:14px;background:#030509;color:white;font:700 16px 'Barlow Condensed';padding:8px 4px}
+.filter:before{display:block;font-size:25px;margin-bottom:5px}
+.filter.active{background:#087cff;border-color:#25caff}
 .products{grid-template-columns:repeat(5,minmax(0,1fr));gap:12px}
-.product{background:#fff;color:#080a0e;border:0;border-radius:14px;padding:12px;box-shadow:0 5px 15px #0008}
-.product:hover{transform:translateY(-3px);border:0}
-.productpic{height:145px;background-color:#fff;background-image:url('https://www.aplickadesivos.com.br/media/sig_ekO2lVNkAY/produtos/rotulos-adesivos-para-industria-de-bebidas/rotulos-adesivos-para-industria-de-bebidas-04.png');background-repeat:no-repeat;background-size:500% 100%;background-position:center;background-size:cover}
-.productpic img{width:100%;height:100%;object-fit:contain}
-.productpic-1{background-size:500% 100%;background-position:0% center}
-.productpic-2{background-size:500% 100%;background-position:25% center}
-.productpic-3{background-size:500% 100%;background-position:50% center}
-.productpic-4{background-size:500% 100%;background-position:75% center}
-.productpic-5{background-size:500% 100%;background-position:100% center}
-.productpic-6,.productpic-7,.productpic-8,.productpic-9,.productpic-10{background-image:none;background-color:#eef5ff;font-size:70px;display:grid;place-items:center}
+.product{background:#fff;color:#080a0e;border:0;border-radius:14px;padding:10px;box-shadow:0 5px 15px #0008}
+.productpic{height:150px;width:100%;border-radius:8px;background-color:#fff;background-image:url('https://byfood.s3-sa-east-1.amazonaws.com/files/backend/empresas/1860/produtos/600_ml-d09eb00022f52152f6f8a9999487115d_n.jpg');background-repeat:no-repeat;background-size:500% auto;background-position:center;background-color:#fff}
+.productpic-1{background-image:url('https://toppng.b-cdn.net/uploads/preview/biere-heineken-png-heineken-botella-330-ml-11562874683cl6ptzeuiy.png');background-size:contain;background-position:center}
+.productpic-2{background-position:0% center}
+.productpic-3{background-position:100% center}
+.productpic-4{background-position:75% center}
+.productpic-5{background-position:25% center}
+.productpic-6,.productpic-7,.productpic-8,.productpic-9,.productpic-10{background-image:none;background-color:#eef5ff;font-size:58px;display:grid;place-items:center}
 .product small{color:#087cff;font-weight:900}
-.product h3{font:700 20px 'Barlow Condensed';margin:5px 0;color:#080a0e}
-.product .desc{color:#555;min-height:0}
-.price{font:900 25px 'Barlow Condensed';margin:7px 0 10px;color:#050505}
-.add{background:#087cff;color:#fff;border:0;border-radius:24px;font:700 18px 'Barlow Condensed';padding:11px}
+.product h3{font:700 19px 'Barlow Condensed';margin:5px 0;color:#080a0e}
+.product .desc{color:#555;min-height:0;font-size:11px}
+.price{font:900 24px 'Barlow Condensed';margin:6px 0 9px;color:#050505}
+.add{background:#087cff;color:#fff;border:0;border-radius:24px;font:700 17px 'Barlow Condensed';padding:10px}
 .promo-banners{display:grid;grid-template-columns:1fr 1fr;gap:14px;margin:20px 0}
-.promo{min-height:170px;border:2px solid #087cff;border-radius:20px;padding:22px;background:radial-gradient(circle at 20% 50%,#1265bd,#020b1b 72%);display:flex;align-items:center;justify-content:space-around;gap:10px;overflow:hidden}
-.promo:first-child{background-image:linear-gradient(90deg,#020b1bcc,#020b1b55),url('https://mir-s3-cdn-cf.behance.net/project_modules/max_1200_webp/95b455168164165.6435c5ea616a2.png');background-position:center;background-size:cover}
-.promo:nth-child(2){background-image:linear-gradient(90deg,#020b1b88,#020b1b44),url('https://storage.googleapis.com/msgsndr/FRFSoi1FDHbfGHHVEgkQ/media/696b7838e125ef75f5b50243.png');background-position:center;background-size:cover}
+.promo{min-height:170px;border:2px solid #087cff;border-radius:20px;padding:18px;background:radial-gradient(circle at 20% 50%,#1265bd,#020b1b 72%);display:flex;align-items:center;justify-content:space-around;gap:10px;overflow:hidden}
+.promo:first-child{background-image:linear-gradient(90deg,#020b1b66,#020b1b66),url('https://byfood.s3-sa-east-1.amazonaws.com/files/backend/empresas/1860/produtos/600_ml-d09eb00022f52152f6f8a9999487115d_n.jpg');background-position:center;background-size:cover}
+.promo:nth-child(2){background-image:linear-gradient(90deg,#020b1b88,#020b1b44),url('https://www.bavihaus.com.br/assets/img/blog/Moto_de_Entrega_Bavihaus.jpg');background-position:center;background-size:cover}
 .promo .big{font:italic 900 clamp(30px,5vw,58px)/.9 'Barlow Condensed';text-transform:uppercase}
 .promo .emoji{font-size:clamp(45px,7vw,85px);text-shadow:0 3px 10px #000}
 .promo em{color:#22d5ff;font-style:normal}
@@ -87,15 +72,23 @@ footer{border:0;background:#020306;padding:32px 0 45px;color:#fff}
 .foot{align-items:center}
 .foot .brand{font-size:34px}
 @media(max-width:760px){
- .nav{height:78px}.brand{font-size:30px}.navlinks{display:none}
- .hero{min-height:390px;padding:28px 18px}.hero>div:first-child{max-width:100%}.hero:after{right:-7%;top:45%;font-size:90px;opacity:.65}
- .hero h1{font-size:60px}.strip{grid-template-columns:1fr}
- .filters{grid-template-columns:repeat(4,minmax(0,1fr))}
+ .nav{height:78px}.brand{font-size:29px}.navlinks{display:none}
+ .hero{height:390px;min-height:390px;padding:22px 16px}
+ .hero>div:first-child{width:100%;max-width:100%}
+ .hero:after{width:55%;height:58%;top:auto;bottom:0;right:-3%;opacity:.92;background-size:contain;background-position:center bottom}
+ .hero h1{font-size:clamp(48px,9vw,62px);max-width:100%}
+ .hero p{font-size:14px;max-width:100%}
+ .strip{grid-template-columns:1fr}
+ .filters{grid-template-columns:repeat(4,minmax(0,1fr));gap:8px}
+ .filter{min-height:78px;font-size:15px}
+ .filter:before{font-size:23px}
  .products{grid-template-columns:repeat(2,minmax(0,1fr))}
- .productpic{height:120px}.promo-banners{grid-template-columns:1fr}
+ .productpic{height:145px;width:100%;background-size:500% auto}
+ .promo-banners{grid-template-columns:1fr}
  .whatsapp-band{flex-direction:column;align-items:flex-start}
+ .sectionhead{align-items:flex-start}
 }
-@media(max-width:380px){.products{grid-template-columns:1fr}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}}
+@media(max-width:380px){.products{grid-template-columns:repeat(2,minmax(0,1fr))}.filters{grid-template-columns:repeat(2,minmax(0,1fr))}.productpic{height:125px}}
 </style>
 </head>
 

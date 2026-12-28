@@ -363,6 +363,12 @@ nav a:hover{transform:translateY(-2px);color:#fff}
 .catalog-empty span{font-size:13px;color:#aebed2}
 .catalog-empty button{border:0;border-radius:7px;padding:11px 16px;background:#087cff;color:white;font-weight:800}
 @media(max-width:760px){.catalog-tools{display:grid;grid-template-columns:1fr 1fr;gap:8px}.catalog-tools span{grid-column:1/-1}.catalog-tools select{min-width:0;width:100%}.catalog-tools button{width:100%}}
+
+/* ATLANTUZ — controle de buzina de entrada */
+.sound-control{position:fixed;left:16px;bottom:18px;z-index:1200;display:flex;align-items:center;gap:8px;border:1px solid rgba(83,190,255,.55);border-radius:999px;padding:11px 15px;background:rgba(5,13,25,.94);color:#eaf7ff;font:800 12px 'DM Sans',sans-serif;letter-spacing:.04em;box-shadow:0 8px 28px rgba(0,0,0,.38),0 0 18px rgba(35,155,255,.18);backdrop-filter:blur(12px);cursor:pointer;transition:transform .2s,border-color .2s,background .2s}
+.sound-control:hover{transform:translateY(-2px);border-color:#65caff}.sound-control[aria-pressed="false"]{opacity:.78}.sound-control .sound-icon{font-size:17px;line-height:1}
+@media(max-width:480px){.sound-control{left:10px;bottom:12px;padding:10px 12px;font-size:11px}}
+
 </style></head><body>
 <div class="offer-ribbon" aria-label="Destaques ATLANTUZ"><div class="offer-ribbon-track"><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span></div></div><header><div class="wrap nav"><a class="brand" href="#inicio"><i class="crown">♛</i><b>ATLANT<span>UZ</span></b><small>DISTRIBUIDORA DE BEBIDAS</small></a><nav><a href="#inicio"><span class="ico">⌂</span>Início</a><a href="#catalogo"><span class="ico">♧</span>Produtos</a><a href="#delivery-info"><span class="ico">♧</span>Delivery</a><a href="#promocoes"><span class="ico">♢</span>Promoções</a><a href="#avaliacoes"><span class="ico">★</span>Avaliações</a><a href="#contato"><span class="ico">✉</span>Contato</a></nav><button class="cart" onclick="openCart()">🛒<b id="count">0</b></button></div><div class="wrap store-search"><label for="search">ENCONTRE SUA BEBIDA</label><input id="search" placeholder="O que você está procurando?" oninput="renderProducts()"></div></header>
 <main><div class="wrap">
@@ -519,4 +525,37 @@ renderFilters();renderProducts();renderShowcase();updateCart();renderCustomerRev
  const observer=new IntersectionObserver(entries=>{entries.forEach(entry=>{if(entry.isIntersecting){entry.target.classList.add('is-visible');observer.unobserve(entry.target)}})},{threshold:.08,rootMargin:'0px 0px -35px 0px'});
  targets.forEach(el=>observer.observe(el));
 })();
-</script></body></html>
+
+/* Buzina ATLANTUZ: áudio sintetizado localmente; inicia no primeiro gesto permitido pelo navegador. */
+(function(){
+ const control=document.getElementById('soundControl');
+ const label=document.getElementById('soundLabel');
+ const icon=document.getElementById('soundIcon');
+ if(!control)return;
+ let enabled=true,played=false,audioContext=null;
+ function paint(){control.setAttribute('aria-pressed',enabled?'true':'false');label.textContent=enabled?'Buzina ligada':'Som desligado';icon.textContent=enabled?'🔊':'🔇';control.title=enabled?'A buzina toca no primeiro toque na página':'Toque para ativar a buzina';}
+ function horn(){
+  if(!enabled||played)return;
+  const AC=window.AudioContext||window.webkitAudioContext;
+  if(!AC)return;
+  try{
+   audioContext=audioContext||new AC();
+   if(audioContext.state==='suspended')audioContext.resume();
+   const now=audioContext.currentTime;
+   const master=audioContext.createGain();master.gain.setValueAtTime(.0001,now);master.gain.exponentialRampToValueAtTime(.20,now+.045);master.gain.setValueAtTime(.16,now+.34);master.gain.exponentialRampToValueAtTime(.0001,now+.72);
+   const filter=audioContext.createBiquadFilter();filter.type='lowpass';filter.frequency.setValueAtTime(1250,now);filter.Q.value=.7;
+   master.connect(filter);filter.connect(audioContext.destination);
+   [392,494].forEach((freq,index)=>{const osc=audioContext.createOscillator();const gain=audioContext.createGain();osc.type='sawtooth';osc.frequency.setValueAtTime(freq,now);osc.frequency.linearRampToValueAtTime(freq*1.015,now+.5);gain.gain.setValueAtTime(index===0?.62:.48,now);osc.connect(gain);gain.connect(master);osc.start(now);osc.stop(now+.74)});
+   played=true;
+  }catch(e){/* áudio indisponível: o site continua funcionando normalmente */}
+ }
+ function firstGesture(){if(enabled&&!played)horn();window.removeEventListener('pointerdown',firstGesture,true);window.removeEventListener('keydown',firstGesture,true)}
+ window.addEventListener('pointerdown',firstGesture,true);
+ window.addEventListener('keydown',firstGesture,true);
+ control.addEventListener('click',function(){enabled=!enabled;if(enabled){played=false;horn()}paint()});
+ paint();
+})();
+
+</script>
+<button class="sound-control" id="soundControl" type="button" aria-label="Ativar ou desativar a buzina da ATLANTUZ" aria-pressed="true" title="A buzina toca no primeiro toque na página"><span class="sound-icon" id="soundIcon">🔊</span><span id="soundLabel">Buzina ligada</span></button>
+</body></html>

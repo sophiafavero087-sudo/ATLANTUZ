@@ -466,6 +466,7 @@ nav a:hover{transform:translateY(-2px);color:#fff}
 </div></main><footer></footer><nav class="mobile-nav" aria-label="Navegação rápida"><a href="#inicio"><span>⌂</span>Início</a><a href="#catalogo"><span>▦</span>Produtos</a><a href="#delivery-info"><span>🛵</span>Delivery</a><a href="#avaliacoes"><span>★</span>Avaliações</a><button class="mobile-cart" onclick="openCart()"><span>🛒</span>Carrinho <b id="mobileCount">0</b></button></nav><div class="toast" id="toast" role="status" aria-live="polite"></div>
 <div class="product-dialog" id="productDialog" onclick="if(event.target===this)closeProduct()"><section class="product-dialog-card" role="dialog" aria-modal="true" aria-labelledby="productDialogTitle"><button class="close" style="float:right" onclick="closeProduct()" aria-label="Fechar detalhes">×</button><div id="productDialogContent"></div></section></div>
 <div class="modalback" id="modal" onclick="if(event.target===this)closeCart()"><aside class="drawer"><div class="drawerhead"><h2>Seu pedido</h2><button class="close" onclick="closeCart()">×</button></div><div id="cartitems"></div><div class="total"><span>Total demonstrativo</span><span id="total">R$ 0,00</span></div><div class="field"><label for="customerName">Seu nome</label><input id="customerName" autocomplete="name" placeholder="Como podemos chamar você?"></div><div class="field"><label for="customerAddress">Endereço de entrega</label><textarea id="customerAddress" rows="2" autocomplete="street-address" placeholder="Rua, número e bairro"></textarea></div><div class="field"><label for="customerReference">Ponto de referência (opcional)</label><input id="customerReference" placeholder="Ex.: perto da praça"></div><button class="checkout" onclick="checkout()">Preparar resumo do pedido</button><button class="secondary" onclick="copyOrder()">Copiar pedido</button><p class="checkout-note">Seu pedido será enviado para o WhatsApp comercial da ATLANTUZ. Confirme preços, estoque, taxa e prazo de entrega com o atendimento. Valores e entrega precisam ser confirmados.</p></aside></div>
+<button class="sound-control" id="soundControl" type="button" aria-label="Ativar ou desativar a buzina da ATLANTUZ" aria-pressed="true" title="A buzina toca no primeiro toque na página"><span class="sound-icon" id="soundIcon">🔊</span><span id="soundLabel">Buzina ligada</span></button>
 <script>
 const catalog=[
 {id:1,name:'Heineken Long Neck',cat:'Cervejas',price:7.50,color:'#168b35',label:'HEINEKEN',shape:'beer'},
@@ -580,7 +581,7 @@ renderFilters();renderProducts();renderShowcase();updateCart();renderCustomerRev
  paint();
 })();;
 
-<button class="sound-control" id="soundControl" type="button" aria-label="Ativar ou desativar a buzina da ATLANTUZ" aria-pressed="true" title="A buzina toca no primeiro toque na página"><span class="sound-icon" id="soundIcon">🔊</span><span id="soundLabel">Buzina ligada</span></button>
+
 </script>
 
 </body></html>

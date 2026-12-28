@@ -178,6 +178,18 @@ header:after{content:"";position:absolute;left:0;right:0;bottom:-2px;height:2px;
 .product.reveal-on-scroll{transition-delay:var(--reveal-delay,0ms)}
 @media(max-width:760px){html{scroll-padding-top:82px}header{position:relative}.reveal-on-scroll{transform:translateY(14px)}}
 @media(prefers-reduced-motion:reduce){header:after,.offer-ribbon:after,.promo-card:before,.add:after,.checkout:after,.cep-consult button:after{animation:none!important;transition:none!important}.reveal-on-scroll{opacity:1;transform:none;transition:none}}
+
+/* CORREÇÃO DEFINITIVA: banners sem reprodução automática */
+.promo-banners .promo-track,
+.promo-banners:hover .promo-track,
+.promo-banners .promo-track *{
+  animation:none!important;
+  animation-play-state:paused!important;
+}
+.promo-banners .promo-track{
+  transform:translateX(0);
+  transition:transform .42s cubic-bezier(.2,.75,.25,1)!important;
+}
 </style></head><body>
 <div class="offer-ribbon" aria-label="Destaques ATLANTUZ"><div class="offer-ribbon-track"><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span><span>❄ BEBIDAS GELADAS PARA SUA NOITE</span><span>🛵 DELIVERY EM ALFREDO CHAVES - ES</span><span>♛ ATLANTUZ — SUA NOITE COMEÇA AQUI</span></div></div><header><div class="wrap nav"><a class="brand" href="#inicio"><i class="crown">♛</i><b>ATLANT<span>UZ</span></b><small>DISTRIBUIDORA DE BEBIDAS</small></a><nav><a href="#inicio"><span class="ico">⌂</span>Início</a><a href="#catalogo"><span class="ico">♧</span>Produtos</a><a href="#delivery-info"><span class="ico">♧</span>Delivery</a><a href="#promocoes"><span class="ico">♢</span>Promoções</a><a href="#contato"><span class="ico">✉</span>Contato</a></nav><button class="cart" onclick="openCart()">🛒<b id="count">0</b></button></div><div class="wrap store-search"><label for="search">ENCONTRE SUA BEBIDA</label><input id="search" placeholder="O que você está procurando?" oninput="renderProducts()"></div></header>
 <main><div class="wrap">
